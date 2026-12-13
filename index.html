@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -28,6 +29,7 @@ html, body {
     justify-content: center;
     align-items: center;
     z-index: 9999;
+    opacity: 1;
 }
 
 .logo {
@@ -49,22 +51,9 @@ html, body {
     font-size: 14px;
 }
 
-.launch {
-    margin-top: 38px;
-    padding: 16px 48px;
-    border: none;
-    border-radius: 30px;
-    background: #fff;
-    color: #090909;
-    font-size: 16px;
-    font-weight: 700;
-    cursor: pointer;
-    -webkit-tap-highlight-color: transparent;
-}
-
-.launch:active {
-    transform: scale(0.96);
-    opacity: 0.8;
+.fadeout {
+    opacity: 0;
+    transition: opacity 0.45s ease;
 }
 </style>
 </head>
@@ -80,13 +69,29 @@ html, body {
     </svg>
 
     <div class="text">Dusktune</div>
-    <div class="sub">Your music. Your way.</div>
-
-    <button class="launch" onclick="launchApp()">
-        Launch Dusktune
-    </button>
+    <div class="sub">Launching...</div>
 
 </div>
 
 <script>
-function launchAp
+(function () {
+
+    const url = "https://www.dusktune.com/";
+    const splash = document.getElementById("splash");
+
+    setTimeout(function () {
+
+        splash.classList.add("fadeout");
+
+        setTimeout(function () {
+            window.location.replace(url);
+        }, 450);
+
+    }, 900);
+
+})();
+</script>
+
+</body>
+</html>
+
